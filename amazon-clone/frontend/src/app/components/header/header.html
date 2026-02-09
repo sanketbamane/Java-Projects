@@ -1,0 +1,69 @@
+<header class="header">
+    <div class="container header-content">
+
+        <!-- Logo -->
+        <a routerLink="/" class="brand-container">
+            <span class="brand">AmazonClone</span>
+            <span class="domain">.in</span>
+        </a>
+
+        <!-- Deliver To -->
+        <div class="deliver-to">
+            <i class="fas fa-map-marker-alt location-icon"></i>
+            <div class="deliver-text">
+                <span class="deliver-label">Deliver to User</span>
+                <span class="deliver-location">Mumbai 400001</span>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <select class="search-select">
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Books</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Search AmazonClone.in">
+            <button class="search-btn">
+                <i class="fas fa-search"></i>
+                Search
+            </button>
+        </div>
+
+        <!-- Nav Right -->
+        <nav class="nav-right">
+            <div class="nav-item">
+                <span class="nav-line-1">Hello, User</span>
+                <span class="nav-line-2">Account & Lists</span>
+            </div>
+
+            <div class="nav-item">
+                <span class="nav-line-1">Returns</span>
+                <span class="nav-line-2">& Orders</span>
+            </div>
+
+            <a routerLink="/cart" class="cart-link">
+                <div class="cart-icon-container">
+                    <span class="cart-count">{{cartCount}}</span>
+                    <i class="fas fa-shopping-cart cart-icon"></i>
+                </div>
+                <span class="nav-line-2 cart-text">Cart</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- Sub Header -->
+<div class="sub-header">
+    <div class="container sub-header-content">
+        <a routerLink="/" class="sub-nav-item"><i class="fas fa-bars"></i> All</a>
+        <a routerLink="/" class="sub-nav-item">Amazon miniTV</a>
+        <a routerLink="/" class="sub-nav-item">Sell</a>
+        <a routerLink="/" class="sub-nav-item">Best Sellers</a>
+        <a routerLink="/" class="sub-nav-item">Mobiles</a>
+        <a routerLink="/" class="sub-nav-item">Today's Deals</a>
+        <a routerLink="/" class="sub-nav-item">Customer Service</a>
+        <a routerLink="/" class="sub-nav-item">Electronics</a>
+        <a routerLink="/" class="sub-nav-item">Prime</a>
+    </div>
+</div>

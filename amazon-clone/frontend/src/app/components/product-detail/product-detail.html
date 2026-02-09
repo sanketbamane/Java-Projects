@@ -1,0 +1,80 @@
+<div class="product-detail-container" *ngIf="product">
+    <!-- Left: Images -->
+    <div class="image-gallery">
+        <div class="thumbnail-list">
+            <img [src]="product.imageUrl" class="thumbnail active">
+        </div>
+        <div class="main-image-container">
+            <img [src]="product.imageUrl" [alt]="product.name" class="main-image">
+        </div>
+    </div>
+
+    <!-- Center: Info -->
+    <div class="product-info-col">
+        <h1 class="product-title">{{product.name}}</h1>
+        <a href="#" class="brand-link">Visit the Store</a>
+
+        <div class="ratings-row" *ngIf="product.rating">
+            <span class="stars">
+                <i class="fas fa-star" *ngFor="let star of [1,2,3,4]"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </span>
+            <span class="rating-count">{{product.reviewCount | number}} ratings</span>
+        </div>
+
+        <div class="price-block">
+            <div class="price-row">
+                <span class="price-whole">{{product.price | currency:'USD'}}</span>
+            </div>
+            <div class="price-label">Inclusive of all taxes</div>
+        </div>
+
+        <div class="features-block">
+            <h3>About this item</h3>
+            <ul class="feature-list">
+                <li>{{product.description}}</li>
+                <li>High quality material and build.</li>
+                <li>Fast delivery with Prime.</li>
+                <li>1 Year Warranty included.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right: Buy Box -->
+    <div class="buy-box-col">
+        <div class="buy-box">
+            <div class="price-row">
+                <span class="price-whole">{{product.price | currency:'USD'}}</span>
+            </div>
+
+            <div class="delivery-message">
+                FREE delivery <span class="bold">Fri, Feb 14</span>.
+            </div>
+
+            <div class="location-message">
+                Delivering to Mumbai 400001
+            </div>
+
+            <h3 class="stock-status">In Stock</h3>
+
+            <div class="quantity-select">
+                Qty: <select>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                </select>
+            </div>
+
+            <button class="btn-add-cart" (click)="addToCart()">Add to Cart</button>
+            <button class="btn-buy-now">Buy Now</button>
+
+            <div class="secure-transaction">
+                <i class="fas fa-lock"></i> Secure transaction
+            </div>
+
+            <div class="sold-by">
+                Sold by <a href="#">Appario Retail Private Ltd</a>
+            </div>
+        </div>
+    </div>
+</div>

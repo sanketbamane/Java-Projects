@@ -1,0 +1,32 @@
+<div class="product-grid">
+    <div class="product-card" *ngFor="let product of products">
+        <div class="image-wrapper">
+            <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+        </div>
+        <div class="product-info">
+            <h3 class="product-title" [routerLink]="['/products', product.id]">{{product.name}}</h3>
+
+            <div class="rating-container" *ngIf="product.rating">
+                <span class="stars">
+                    <i class="fas fa-star" *ngFor="let star of [1,2,3,4]"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </span>
+                <span class="review-count">{{product.reviewCount | number}}</span>
+            </div>
+
+            <div class="price-container">
+                <span class="price-whole">{{product.price | currency:'USD'}}</span>
+            </div>
+
+            <div class="prime-badge">
+                <span class="check">✔</span> <span class="prime-text">prime</span>
+            </div>
+
+            <div class="delivery-info">
+                FREE delivery <span class="delivery-date">Fri, Feb 14</span>
+            </div>
+
+            <button class="btn btn-primary" (click)="addToCart(product.id)">Add to Cart</button>
+        </div>
+    </div>
+</div>

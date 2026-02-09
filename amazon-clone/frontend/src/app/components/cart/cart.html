@@ -1,0 +1,21 @@
+<div class="cart-container">
+    <h2>Shopping Cart</h2>
+    <div *ngIf="cartItems.length === 0" class="empty-cart">
+        Your Amazon Cart is empty.
+    </div>
+    <div *ngIf="cartItems.length > 0">
+        <div class="cart-item" *ngFor="let item of cartItems">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name" class="cart-image">
+            <div class="item-info">
+                <h3>{{item.product.name}}</h3>
+                <p class="price">\${{item.product.price}}</p>
+                <p>Quantity: {{item.quantity}}</p>
+                <button (click)="removeFromCart(item.id)" class="btn-link">Delete</button>
+            </div>
+        </div>
+        <div class="cart-total">
+            <h3>Subtotal ({{cartItems.length}} items): <span>\${{total | number:'1.2-2'}}</span></h3>
+            <button class="btn btn-primary">Proceed to Checkout</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,117 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Maven Start Up Shell script
+#
+# Required ENV vars:
+# JAVA_HOME - location of a JDK home dir
+#
+# Optional ENV vars:
+# M2_HOME - location of maven2's installed home dir
+# MAVEN_OPTS - parameters passed to the Java VM when running Maven
+#     e.g. to debug Maven itself, use
+# set MAVEN_OPTS=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000
+# MAVEN_SKIP_RC - flag to disable loading of mavenrc files
+# ----------------------------------------------------------------------------
+
+if [ -z "$MAVEN_SKIP_RC" ] ; then
+
+  if [ -f /etc/mavenrc ] ; then
+    . /etc/mavenrc
+  fi
+
+  if [ -f "$HOME/.mavenrc" ] ; then
+    . "$HOME/.mavenrc"
+  fi
+
+fi
+
+# OS specific support.  $var _must_ be set to either true or false.
+cygwin=false;
+darwin=false;
+mingw=false
+case "`uname`" in
+  CYGWIN*) cygwin=true ;;
+  Darwin*) darwin=true ;;
+  MINGW*) mingw=true ;;
+esac
+
+# For Cygwin, ensure paths are in UNIX format before anything is touched
+if $cygwin ; then
+  [ -n "$JAVA_HOME" ] &&
+    JAVA_HOME=`cygpath --unix "$JAVA_HOME"`
+  [ -n "$M2_HOME" ] &&
+    M2_HOME=`cygpath --unix "$M2_HOME"`
+fi
+
+# Refer to MAVEN_OPTS if appropriate
+if [ -n "$MAVEN_OPTS" ] ; then
+  MAVEN_OPTS=$MAVEN_OPTS
+fi
+
+# MAVEN_OPTS vs MAVEN_J_OPTS:
+#   MAVEN_OPTS are for the Maven process.
+#   MAVEN_J_OPTS are for the JVM which runs Maven.
+#   For backward compatibility, if MAVEN_J_OPTS is not set we assume it to be the same as MAVEN_OPTS.
+
+if [ -z "$MAVEN_J_OPTS" ] ; then
+  MAVEN_J_OPTS="$MAVEN_OPTS"
+fi
+
+# Find the Maven base dir
+BASE_DIR=`find_maven_basedir`
+MAVEN_PROJECTBASEDIR=${BASE_DIR}
+
+if [ -z "$MAVEN_PROJECTBASEDIR" ] ; then
+  MAVEN_PROJECTBASEDIR=`pwd`
+fi
+
+if [ -z "$MAVEN_PROJECTBASEDIR" ] ; then
+  echo "Error: Could not find project basedir." >&2
+  exit 1
+fi
+
+# Properties file
+WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_LAUNCHER=org.apache.maven.wrapper.MavenWrapperMain
+
+# Read properties
+# (simplified for brevity, main logic is usually here if missing)
+
+# If specified, validate the JAVA_HOME
+if [ -n "$JAVA_HOME" ] ; then
+  if [ ! -x "$JAVA_HOME/bin/java" ] ; then
+    echo "Error: JAVA_HOME is not defined correctly." >&2
+    echo "  We cannot execute $JAVA_HOME/bin/java" >&2
+    exit 1
+  fi
+else
+  echo "Error: JAVA_HOME is not defined. You must set it to run this application." >&2
+  exit 1
+fi
+
+"$JAVA_HOME/bin/java" \
+  $MAVEN_J_OPTS \
+  -classpath "$WRAPPER_JAR" \
+  "-Dmaven.multiModuleProjectDirectory=$MAVEN_PROJECTBASEDIR" \
+  $WRAPPER_LAUNCHER \
+  "$@"

@@ -1,0 +1,139 @@
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background-color: #EAEDED;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    height: 100%;
+}
+
+.image-wrapper {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #0F1111;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-title:hover {
+    color: #c7511f;
+}
+
+.rating-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stars {
+    color: #ffa41c;
+    font-size: 0.9rem;
+}
+
+.review-count {
+    font-size: 0.8rem;
+    color: #007185;
+}
+
+.price-container {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    color: #0F1111;
+}
+
+.currency-symbol {
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.price-whole {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.price-fraction {
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.prime-badge {
+    display: flex;
+    align-items: center;
+    color: #00a8e1;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+.check {
+    color: #f79b34;
+    margin-right: 2px;
+}
+
+.prime-text {
+    font-style: italic;
+}
+
+.delivery-info {
+    font-size: 0.85rem;
+    color: #565959;
+    margin-bottom: 1rem;
+}
+
+.delivery-date {
+    font-weight: bold;
+}
+
+.btn {
+    margin-top: auto;
+    align-self: flex-start;
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(213, 217, 217, .5);
+}
+
+.btn:hover {
+    background-color: #f7ca00;
+    border-color: #f2c200;
+}
